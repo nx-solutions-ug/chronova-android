@@ -56,6 +56,9 @@ jobs:
       run: ./gradlew assembleRelease bundleRelease --stacktrace
 
     - name: Verify APK signature
+      env:
+        # SHA-256 of the upload certificate (docs/SIGNING.md); update on key rotation.
+        EXPECTED_CERT_SHA256: 73b4e2bd0c0e106846c29053134cbbb383ae4df9e9029b2dbec2320b084a0e50
       run: |
         APK=app/build/outputs/apk/release/app-release.apk
         if [ ! -f "$APK" ]; then
@@ -63,7 +66,12 @@ jobs:
           exit 1
         fi
         APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-        "$APKSIGNER" verify --print-certs "$APK" | grep 'SHA-256 digest'
+        ACTUAL=$("$APKSIGNER" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+        echo "Signer #1 certificate SHA-256: $ACTUAL"
+        if [ "$ACTUAL" != "$EXPECTED_CERT_SHA256" ]; then
+          echo "::error::APK is not signed with the expected upload certificate"
+          exit 1
+        fi
 
     - name: Upload signed APK
       uses: actions/upload-artifact@v7

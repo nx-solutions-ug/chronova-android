@@ -34,6 +34,22 @@ manual `workflow_dispatch` in the `release` environment. It builds
 signed APK and AAB as workflow artifacts and deletes the decoded keystore.
 `build.yml` (pull requests) gets no secrets and builds an unsigned release.
 
+The verify step in `release.yml` fails unless the APK's signer certificate
+SHA-256 equals `EXPECTED_CERT_SHA256` in the workflow
+(`73b4e2bd0c0e106846c29053134cbbb383ae4df9e9029b2dbec2320b084a0e50`).
+
+### Hardening (repo settings, done by hand)
+
+The four secrets are repository secrets today, so any workflow run that a
+user with write access starts (for example from a pushed branch) can read
+them. To limit them to reviewed releases from `main`:
+
+1. Settings → Environments → `release`: deployment branches "Selected
+   branches" = `main`, optionally required reviewers.
+2. Move the four secrets into that environment
+   (`gh secret set NAME --env release -R nx-solutions-ug/chronova-android < file`)
+   and delete the repository-level copies.
+
 ## Building a signed release locally
 
 `app/build.gradle` signs the release build type only when all four values are
@@ -64,4 +80,5 @@ Without these values `./gradlew assembleRelease` still works and produces
 1. Create a new keystore outside git with `keytool -genkeypair`.
 2. Update the four secrets with `gh secret set NAME < file` (never pass a value
    as a command-line argument).
-3. Update this file. A new key breaks in-place updates for existing installs.
+3. Update `EXPECTED_CERT_SHA256` in `release.yml` and this file. A new key
+   breaks in-place updates for existing installs.
