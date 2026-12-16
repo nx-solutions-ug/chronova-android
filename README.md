@@ -186,7 +186,7 @@ Output: `app/build/outputs/apk/debug/app-debug.apk`
 ```
 Output: `app/build/outputs/apk/release/app-release.apk`
 
-The release build uses a pre-configured keystore for signing.
+Release builds are signed only when the signing environment variables (or a git-ignored `keystore.properties`) are present; otherwise `app-release-unsigned.apk` is produced. Signed releases are built by the manual `release.yml` workflow. See [docs/SIGNING.md](docs/SIGNING.md).
 
 ## Testing
 

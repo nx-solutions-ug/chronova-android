@@ -68,37 +68,9 @@ If you don't want to build it yourself, you can:
 
 ## Signing for Release
 
-For production release, you'll need to sign the APK:
-
-1. **Generate keystore**:
-   ```bash
-   keytool -genkey -v -keystore my-release-key.keystore -keyalg RSA -keysize 2048 -validity 10000 -alias my-alias
-   ```
-
-2. **Add to `app/build.gradle`**:
-   ```gradle
-   android {
-       signingConfigs {
-           release {
-               storeFile file('path/to/my-release-key.keystore')
-               storePassword 'password'
-               keyAlias 'my-alias'
-               keyPassword 'password'
-           }
-       }
-       buildTypes {
-           release {
-               signingConfig signingConfigs.release
-               // ... other config
-           }
-       }
-   }
-   ```
-
-3. **Build signed APK**:
-   ```bash
-   ./gradlew assembleRelease
-   ```
+Release signing reads the keystore and passwords from environment variables
+(or a git-ignored `keystore.properties`); nothing secret is kept in the repo.
+See [SIGNING.md](SIGNING.md) for the setup and the manual `release.yml` workflow.
 
 ## Troubleshooting
 

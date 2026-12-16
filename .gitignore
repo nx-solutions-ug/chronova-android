@@ -17,3 +17,8 @@ in-memoria.db
 
 .in-memoria
 .opencode
+
+# Signing material never goes into git (see docs/SIGNING.md)
+*.jks
+*.keystore
+keystore.properties
