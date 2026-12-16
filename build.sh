@@ -31,6 +31,8 @@ fi
 if [ "$BUILD_TYPE" = "release" ]; then
     ./gradlew assembleRelease
     APK_PATH="app/build/outputs/apk/release/app-release.apk"
+    # Unsigned when no signing env vars are set (see docs/SIGNING.md)
+    [ -f "$APK_PATH" ] || APK_PATH="app/build/outputs/apk/release/app-release-unsigned.apk"
 else
     ./gradlew assembleDebug
     APK_PATH="app/build/outputs/apk/debug/app-debug.apk"

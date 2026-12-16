@@ -58,7 +58,7 @@ Custom MVVM + Repository pattern. No DI framework, no AAC ViewModel — Fragment
 ```bash
 # Build
 ./gradlew assembleDebug          # Debug APK → app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease        # Release APK (signed with included keystore)
+./gradlew assembleRelease        # Release APK (signed only if signing env vars are set, see docs/SIGNING.md)
 ./gradlew testDebugUnitTest      # Unit tests (no tests exist yet)
 ./gradlew clean                  # Clean build outputs
 
@@ -202,7 +202,7 @@ suspend fun getNewData(): Result<NewData> = try {
 | **Build cache** | Disabled (`org.gradle.caching=false`, `settings.gradle` local cache off) — ensures fresh builds |
 | **Repository mode** | `FAIL_ON_PROJECT_REPOS` — all deps declared in `settings.gradle` |
 | **JitPack** | Required for MPAndroidChart (`maven { url 'https://jitpack.io' }`) |
-| **Signing** | Release keystore included in repo (`chronova-release-key.keystore`), passwords hardcoded in `app/build.gradle` |
+| **Signing** | Key kept outside git; signing config from env vars / git-ignored `keystore.properties`; signed builds via `release.yml` (`workflow_dispatch`, environment `release`) — see `docs/SIGNING.md` |
 | **Android Studio** | Ladybug (2024.2.1) or newer |
 
 ### Key Dependencies
@@ -239,7 +239,8 @@ GitHub Actions workflows in `.github/workflows/`:
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `build.yml` | Manual (`workflow_dispatch`) | JDK 17 + Android SDK setup, `testDebugUnitTest`, `assembleDebug`, `assembleRelease`, uploads APK artifacts (7-day debug, 30-day release retention) |
+| `build.yml` | PRs to `main`, manual (`workflow_dispatch`) | JDK 17 + Android SDK setup, `testDebugUnitTest`, `assembleDebug`, `assembleRelease` (unsigned, no secrets), uploads APK artifacts (7-day debug, 30-day release retention) |
+| `release.yml` | Manual (`workflow_dispatch`) only, environment `release` | Decodes `ANDROID_KEYSTORE_BASE64` into `$RUNNER_TEMP`, builds signed `assembleRelease` + `bundleRelease`, verifies the APK signature, uploads APK/AAB artifacts, deletes the keystore (`if: always()`). See `docs/SIGNING.md` |
 | `claude-ci.yml` | Issues opened, PR opened/ready_for_review, manual dispatch | Claude triages issues, labels PRs (type + priority). Uses model `claude-sonnet-5` |
 | `claude-code-review.yml` | PR opened/synchronize/ready_for_review/review_requested, review comments, manual dispatch | Claude reviews PRs: dependency reviews for renovate/dependabot PRs, full code review with thread resolution otherwise. Skips re-review for agent-authored commits. Uses model `claude-sonnet-5` |
 | `claude.yml` | Issue/PR comments containing `/claude` or `@claude` | Claude execution on-demand via comments. Resolves `.claude/commands/*.md` as slash commands |
@@ -254,7 +255,7 @@ GitHub Actions workflows in `.github/workflows/`:
 - **Server URL**: Default `https://chronova.dev/`, configurable via SharedPreferences key `server_url`. `usesCleartextTraffic=true` allows HTTP for custom servers.
 - **PRO status**: `MainPagerFragment` dynamically adjusts tab count based on PRO subscription (more tabs for PRO users).
 - **WakaTime compatibility**: API models reference WakaTime-style responses; the Chronova server API mirrors WakaTime's structure.
-- **Signing credentials are hardcoded**: `storePassword: 'chronova123'`, `keyPassword: 'chronova123'`, `keyAlias: 'chronova'` in `app/build.gradle`. Keystore file is committed to the repo.
+- **Release signing**: no keystore or password lives in the repo. `app/build.gradle` reads `ANDROID_KEYSTORE_FILE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` from the environment (or a git-ignored `keystore.properties`); without them release builds are unsigned. Signed releases come from the manual `release.yml` workflow. The old in-repo key (`chronova-release-key.keystore`) is burned — never reuse it. See `docs/SIGNING.md`.
 
 ## Structural code search (ast-grep)
 

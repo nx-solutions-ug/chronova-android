@@ -3,16 +3,39 @@ plugins {
     id 'kotlin-parcelize'
 }
 
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def signingValue = { String envName, String propName ->
+    def value = System.getenv(envName) ?: keystoreProperties.getProperty(propName)
+    return value ? value : null
+}
+def releaseSigning = [
+    storeFile    : signingValue('ANDROID_KEYSTORE_FILE', 'storeFile'),
+    storePassword: signingValue('ANDROID_KEYSTORE_PASSWORD', 'storePassword'),
+    keyAlias     : signingValue('ANDROID_KEY_ALIAS', 'keyAlias'),
+    keyPassword  : signingValue('ANDROID_KEY_PASSWORD', 'keyPassword'),
+]
+def hasReleaseSigning = releaseSigning.values().every { it != null }
+
 android {
     namespace = 'com.chronova.app'
     compileSdk 37
 
+    // Release signing comes from the environment (CI: .github/workflows/release.yml)
+    // or from a git-ignored keystore.properties in the repo root. Without it,
+    // release builds stay unsigned, so check/debug builds need no secrets.
+    // See docs/SIGNING.md.
     signingConfigs {
-        release {
-            storeFile file('../chronova-release-key.keystore')
-            storePassword 'chronova123'
-            keyAlias 'chronova'
-            keyPassword 'chronova123'
+        if (hasReleaseSigning) {
+            release {
+                storeFile rootProject.file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
         }
     }
 
@@ -30,7 +53,9 @@ android {
         release {
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig = signingConfigs.release
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.release
+            }
         }
         debug {
             // Disable build cache for debug builds to ensure fresh installation
