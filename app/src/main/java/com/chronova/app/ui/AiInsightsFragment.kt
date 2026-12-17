@@ -118,8 +118,8 @@ class AiInsightsFragment : Fragment() {
         chart.description.isEnabled = false
         chart.legend.textColor = requireContext().getColor(R.color.text_secondary)
         chart.centerText = String.format("%.0f%% AI", data.contributionShare.aiPercent)
-        chart.setCenterTextSize(14f)
-        chart.setCenterTextColor(requireContext().getColor(R.color.text_primary))
+        chart.centerTextSize = 14f
+        chart.centerTextColor = requireContext().getColor(R.color.text_primary)
         chart.invalidate()
     }
 
@@ -140,12 +140,12 @@ class AiInsightsFragment : Fragment() {
 
         val aiDataSet = LineDataSet(aiEntries, "AI Seconds").apply {
             color = requireContext().getColor(R.color.colorSecondary)
-            setDrawCircles(false)
+            isDrawCirclesEnabled = false
             lineWidth = 2f
         }
         val manualDataSet = LineDataSet(manualEntries, "Manual Seconds").apply {
             color = requireContext().getColor(R.color.colorPrimary)
-            setDrawCircles(false)
+            isDrawCirclesEnabled = false
             lineWidth = 2f
         }
 
@@ -173,9 +173,9 @@ class AiInsightsFragment : Fragment() {
 
         val dataSet = LineDataSet(entries, "AI %").apply {
             color = requireContext().getColor(R.color.colorSecondary)
-            setDrawCircles(false)
+            isDrawCirclesEnabled = false
             lineWidth = 2f
-            setDrawValues(false)
+            isDrawValuesEnabled = false
         }
 
         chart.data = LineData(dataSet)

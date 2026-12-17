@@ -95,7 +95,7 @@ class LanguagesFragment : Fragment() {
         
         val dataSet = PieDataSet(entries, "Languages").apply {
             this.colors = colors
-            setDrawValues(true)
+            isDrawValuesEnabled = true
             valueTextSize = 12f
             valueTextColor = Color.WHITE
         }
@@ -106,13 +106,13 @@ class LanguagesFragment : Fragment() {
             data = pieData
             description.isEnabled = false
             isDrawHoleEnabled = true
-            setHoleColor(Color.TRANSPARENT)
+            holeColor = Color.TRANSPARENT
             holeRadius = 40f
             transparentCircleRadius = 45f
-            setDrawCenterText(true)
+            isDrawCenterTextEnabled = true
             centerText = "Languages"
-            setCenterTextSize(16f)
-            setCenterTextColor(Color.WHITE)
+            centerTextSize = 16f
+            centerTextColor = Color.WHITE
             
             legend.apply {
                 isEnabled = true

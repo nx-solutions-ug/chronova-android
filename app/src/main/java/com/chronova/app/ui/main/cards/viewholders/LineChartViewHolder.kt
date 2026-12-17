@@ -23,7 +23,7 @@ class LineChartViewHolder(
         binding.tvTitle.text = title
         
         if (data.isEmpty()) {
-            binding.lineChart.setNoDataText("No data available")
+            binding.lineChart.noDataText = "No data available"
             return
         }
 
@@ -34,10 +34,10 @@ class LineChartViewHolder(
 
         val dataSet = LineDataSet(entries, title).apply {
             color = Color.parseColor("#4f5b69") // Timeless primary color
-            setCircleColor(Color.parseColor("#00acac")) // Timeless secondary color
+            circleColor = Color.parseColor("#00acac") // Timeless secondary color
             lineWidth = 3f
             circleRadius = 4f
-            setDrawValues(false)
+            isDrawValuesEnabled = false
             mode = LineDataSet.Mode.CUBIC_BEZIER
         }
 
@@ -59,7 +59,7 @@ class LineChartViewHolder(
             // Configure X-axis with theme colors
             xAxis.apply {
                 position = XAxis.XAxisPosition.BOTTOM
-                setDrawGridLines(false)
+                isDrawGridLinesEnabled = false
                 granularity = 1f
                 valueFormatter = IndexAxisValueFormatter(data.map { it.first })
                 textColor = Color.parseColor("#CBD5E1") // text_secondary color
@@ -69,7 +69,7 @@ class LineChartViewHolder(
             
             // Configure Y-axis with theme colors
             axisLeft.apply {
-                setDrawGridLines(true)
+                isDrawGridLinesEnabled = true
                 gridColor = Color.parseColor("#334155") // surface_variant color for subtle grid
                 textColor = Color.parseColor("#CBD5E1") // text_secondary color
                 textSize = 10f
