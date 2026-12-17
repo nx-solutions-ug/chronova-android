@@ -88,6 +88,7 @@ class PieChartViewHolder(
                 verticalAlignment = com.github.mikephil.charting.components.Legend.LegendVerticalAlignment.BOTTOM
                 orientation = com.github.mikephil.charting.components.Legend.LegendOrientation.HORIZONTAL
                 isDrawInsideEnabled = false
+                xOffset = 2f // 3.1.0 reserved 6 dp for the empty data set label, so the row sat 3 dp further left
             }
 
             animateY(1000)
