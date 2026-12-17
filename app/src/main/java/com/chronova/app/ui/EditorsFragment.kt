@@ -38,6 +38,7 @@ class EditorsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         repository = ChronovaRepository(requireContext())
+        binding.chartEditors.useLegacyEmptyState()
         setupRecyclerView()
         loadEditorData()
     }
@@ -95,9 +96,10 @@ class EditorsFragment : Fragment() {
         
         val dataSet = PieDataSet(entries, "Editors").apply {
             this.colors = colors
-            setDrawValues(true)
+            isDrawValuesEnabled = true
             valueTextSize = 12f
             valueTextColor = Color.WHITE
+            selectionShift = binding.chartEditors.legacySelectionShift()
         }
         
         val pieData = PieData(dataSet)
@@ -106,13 +108,13 @@ class EditorsFragment : Fragment() {
             data = pieData
             description.isEnabled = false
             isDrawHoleEnabled = true
-            setHoleColor(Color.TRANSPARENT)
+            holeColor = Color.TRANSPARENT
             holeRadius = 40f
             transparentCircleRadius = 45f
-            setDrawCenterText(true)
+            isDrawCenterTextEnabled = true
             centerText = "Editors"
-            setCenterTextSize(16f)
-            setCenterTextColor(Color.WHITE)
+            centerTextSize = 16f
+            centerTextColor = Color.WHITE
             
             legend.apply {
                 isEnabled = true
