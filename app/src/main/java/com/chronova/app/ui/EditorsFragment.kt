@@ -38,6 +38,7 @@ class EditorsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         repository = ChronovaRepository(requireContext())
+        binding.chartEditors.useLegacyEmptyState()
         setupRecyclerView()
         loadEditorData()
     }
@@ -98,6 +99,7 @@ class EditorsFragment : Fragment() {
             isDrawValuesEnabled = true
             valueTextSize = 12f
             valueTextColor = Color.WHITE
+            selectionShift = binding.chartEditors.legacySelectionShift()
         }
         
         val pieData = PieData(dataSet)

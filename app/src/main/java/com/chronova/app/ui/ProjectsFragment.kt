@@ -38,6 +38,7 @@ class ProjectsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         repository = ChronovaRepository(requireContext())
+        binding.chartProjects.useLegacyEmptyState()
         setupRecyclerView()
         loadProjectData()
     }
@@ -98,6 +99,7 @@ class ProjectsFragment : Fragment() {
             isDrawValuesEnabled = true
             valueTextSize = 12f
             valueTextColor = Color.WHITE
+            selectionShift = binding.chartProjects.legacySelectionShift()
         }
         
         val pieData = PieData(dataSet)

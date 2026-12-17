@@ -5,6 +5,9 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.chronova.app.databinding.ItemLineChartBinding
+import com.chronova.app.ui.pxToDp
+import com.chronova.app.ui.useLegacyAxes
+import com.chronova.app.ui.useLegacyEmptyState
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
@@ -18,6 +21,11 @@ class LineChartViewHolder(
     constructor(inflater: LayoutInflater, parent: ViewGroup) : this(
         ItemLineChartBinding.inflate(inflater, parent, false)
     )
+
+    init {
+        binding.lineChart.useLegacyEmptyState()
+        binding.lineChart.useLegacyAxes()
+    }
 
     fun bind(title: String, data: List<Pair<String, Float>>) {
         binding.tvTitle.text = title
@@ -37,6 +45,7 @@ class LineChartViewHolder(
             circleColor = Color.parseColor("#00acac") // Timeless secondary color
             lineWidth = 3f
             circleRadius = 4f
+            circleHoleRadius = binding.lineChart.pxToDp(4f) // 3.1.0 default
             isDrawValuesEnabled = false
             mode = LineDataSet.Mode.CUBIC_BEZIER
         }

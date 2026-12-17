@@ -41,6 +41,8 @@ class DashboardFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         repository = ChronovaRepository(requireContext())
+        binding.chartDaily.useLegacyEmptyState()
+        binding.chartDaily.useLegacyAxes()
         setupRecyclerView()
         loadDashboardData()
     }

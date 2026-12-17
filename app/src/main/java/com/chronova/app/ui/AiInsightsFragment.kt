@@ -56,6 +56,10 @@ class AiInsightsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         repository = ChronovaRepository(requireContext())
 
+        listOf(binding.contributionPieChart, binding.adoptionChart, binding.efficiencyChart)
+            .forEach { it.useLegacyEmptyState() }
+        binding.adoptionChart.useLegacyAxes()
+        binding.efficiencyChart.useLegacyAxes()
         setupRangeChips()
         loadAiAnalytics("last_7_days")
     }
@@ -112,6 +116,7 @@ class AiInsightsFragment : Fragment() {
             )
             valueTextSize = 14f
             valueTextColor = Color.WHITE
+            selectionShift = chart.legacySelectionShift()
         }
 
         chart.data = PieData(dataSet)
@@ -142,13 +147,19 @@ class AiInsightsFragment : Fragment() {
             color = requireContext().getColor(R.color.colorSecondary)
             isDrawCirclesEnabled = false
             lineWidth = 2f
+            valueTextSize = chart.pxToDp(17f) // 3.1.0 default
+            circleRadius = chart.pxToDp(8f) // 3.1.0 default; hidden, but sets the gap to the value labels
         }
         val manualDataSet = LineDataSet(manualEntries, "Manual Seconds").apply {
             color = requireContext().getColor(R.color.colorPrimary)
             isDrawCirclesEnabled = false
             lineWidth = 2f
+            valueTextSize = chart.pxToDp(17f) // 3.1.0 default
+            circleRadius = chart.pxToDp(8f) // 3.1.0 default; hidden, but sets the gap to the value labels
         }
 
+        // 3.1.0 hid the value labels from 100 entries in the whole chart on; 4.x counts per data set.
+        chart.maxVisibleCount = 49
         chart.data = LineData(aiDataSet, manualDataSet)
         chart.description.isEnabled = false
         chart.legend.textColor = requireContext().getColor(R.color.text_secondary)

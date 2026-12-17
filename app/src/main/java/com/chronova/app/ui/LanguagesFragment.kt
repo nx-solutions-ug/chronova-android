@@ -38,6 +38,7 @@ class LanguagesFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         repository = ChronovaRepository(requireContext())
+        binding.chartLanguages.useLegacyEmptyState()
         setupRecyclerView()
         loadLanguageData()
     }
@@ -98,6 +99,7 @@ class LanguagesFragment : Fragment() {
             isDrawValuesEnabled = true
             valueTextSize = 12f
             valueTextColor = Color.WHITE
+            selectionShift = binding.chartLanguages.legacySelectionShift()
         }
         
         val pieData = PieData(dataSet)

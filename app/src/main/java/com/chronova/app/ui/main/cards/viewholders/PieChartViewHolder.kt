@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.chronova.app.databinding.ItemPieChartBinding
+import com.chronova.app.ui.legacySelectionShift
+import com.chronova.app.ui.useLegacyEmptyState
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
@@ -18,6 +20,10 @@ class PieChartViewHolder(
     constructor(inflater: LayoutInflater, parent: ViewGroup) : this(
         ItemPieChartBinding.inflate(inflater, parent, false)
     )
+
+    init {
+        binding.pieChart.useLegacyEmptyState()
+    }
 
     fun bind(title: String, dataMap: Map<String, Long>) {
         binding.tvTitle.text = title
@@ -56,6 +62,7 @@ class PieChartViewHolder(
             valueTextSize = 12f
             valueTextColor = Color.WHITE // Keep white for visibility on colored slices
             sliceSpace = 2f
+            selectionShift = binding.pieChart.legacySelectionShift()
             valueFormatter = IValueFormatter { value, _, _, _ -> String.format("%.0f%%", value) }
         }
 
