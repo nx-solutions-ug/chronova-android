@@ -242,6 +242,7 @@ GitHub Actions workflows in `.github/workflows/`:
 | `build.yml` | PRs to `main`, manual (`workflow_dispatch`) | JDK 17 + Android SDK setup, `testDebugUnitTest`, `assembleDebug`, `assembleRelease` (unsigned, no secrets), uploads APK artifacts (7-day debug, 30-day release retention) |
 | `release.yml` | Manual (`workflow_dispatch`) only, environment `release` | Decodes `ANDROID_KEYSTORE_BASE64` into `$RUNNER_TEMP`, builds signed `assembleRelease` + `bundleRelease`, verifies the APK signature, uploads APK/AAB artifacts, deletes the keystore (`if: always()`). See `docs/SIGNING.md` |
 | `claude-ci.yml` | Issues opened, PR opened/ready_for_review, manual dispatch | Claude triages issues, labels PRs (type + priority). Uses model `claude-sonnet-5` |
+| `claude-fix-issue.yml` | `accepted` label set by a repository owner, manual dispatch by an owner | Checks that approval, then Claude fixes the approved issue on a branch and opens a PR |
 | `claude-code-review.yml` | PR opened/synchronize/ready_for_review/review_requested, review comments, manual dispatch | Claude reviews PRs: dependency reviews for renovate/dependabot PRs, full code review with thread resolution otherwise. Skips re-review for agent-authored commits. Uses model `claude-sonnet-5` |
 | `claude.yml` | Issue/PR comments containing `/claude` or `@claude` | Claude execution on-demand via comments. Resolves `.claude/commands/*.md` as slash commands |
 | `auto-manage.yml` | Issues opened/reopened, PRs opened | Tags issues `needs-triage`, auto-assigns to `niklasschaeffer` |
@@ -322,6 +323,12 @@ expanded by Claude Code itself.
 Tool permissions for those runs are declared centrally per job via
 `claude_args: --allowedTools ...` in the workflow — deliberately not in command
 frontmatter, so there is one place to look.
+
+Triage never starts a fix. `claude-fix-issue` starts when a repository owner
+(admin or maintain rights) sets the `accepted` label or starts it by hand; its
+`approval` job checks that account through the API and saves the issue text as
+approved, and the fix works on that copy only. Triage has no shell and no
+GitHub login: Claude returns a classification, and the job's steps apply it.
 
 `gh label create` exits 422 when the label already exists. Always pass
 `--force`: it upserts the label, updating colour and description in place,
