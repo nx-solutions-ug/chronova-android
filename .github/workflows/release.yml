@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, coolify]
     environment: release
     timeout-minutes: 30
 
@@ -53,7 +53,7 @@ jobs:
         ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      run: ./gradlew assembleRelease bundleRelease --stacktrace
+      run: ./gradlew assembleRelease bundleRelease --stacktrace --max-workers=2
 
     - name: Verify APK signature
       env:
