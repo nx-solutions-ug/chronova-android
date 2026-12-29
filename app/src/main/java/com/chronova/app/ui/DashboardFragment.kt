@@ -41,6 +41,8 @@ class DashboardFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         repository = ChronovaRepository(requireContext())
+        binding.chartDaily.useLegacyEmptyState()
+        binding.chartDaily.useLegacyAxes()
         setupRecyclerView()
         loadDashboardData()
     }
@@ -113,7 +115,7 @@ class DashboardFragment : Fragment() {
         
         val dataSet = BarDataSet(entries, "Daily Hours").apply {
             color = Color.parseColor("#3B82F6")
-            setDrawValues(false)
+            isDrawValuesEnabled = false
         }
         
         val barData = BarData(dataSet)
@@ -125,7 +127,7 @@ class DashboardFragment : Fragment() {
             
             xAxis.apply {
                 position = XAxis.XAxisPosition.BOTTOM
-                setDrawGridLines(false)
+                isDrawGridLinesEnabled = false
                 granularity = 1f
                 valueFormatter = com.github.mikephil.charting.formatter.IndexAxisValueFormatter(
                     dailyData.map { it.date }
@@ -137,7 +139,7 @@ class DashboardFragment : Fragment() {
             
             axisLeft.apply {
                 axisMinimum = 0f
-                setDrawGridLines(true)
+                isDrawGridLinesEnabled = true
                 gridColor = Color.parseColor("#334155") // surface_variant color for subtle grid
                 textColor = Color.parseColor("#CBD5E1") // text_secondary color
                 textSize = 10f

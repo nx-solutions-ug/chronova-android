@@ -47,6 +47,7 @@ class FocusFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         repository = ChronovaRepository(requireContext())
 
+        binding.projectDistributionChart.useLegacyEmptyState()
         setupRangeChips()
         loadFocusAnalytics("last_7_days")
     }
@@ -153,6 +154,7 @@ class FocusFragment : Fragment() {
             )
             valueTextSize = 12f
             valueTextColor = Color.WHITE
+            selectionShift = chart.legacySelectionShift()
         }
 
         chart.data = PieData(dataSet)

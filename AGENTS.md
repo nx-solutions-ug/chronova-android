@@ -211,7 +211,7 @@ suspend fun getNewData(): Result<NewData> = try {
 |----------|---------|---------|
 | Networking | Retrofit + Gson converter | 3.0.0 |
 | HTTP logging | OkHttp logging-interceptor | 5.3.2 |
-| Charts | MPAndroidChart (JitPack) | 3.1.0 |
+| Charts | MPAndroidChart (JitPack) | 4.0.1 |
 | Navigation | AndroidX Navigation KTX | 2.9.6 |
 | Lifecycle | ViewModel + LiveData KTX | 2.10.0 / 2.9.4 |
 | UI | Material Design | 1.13.0 |
