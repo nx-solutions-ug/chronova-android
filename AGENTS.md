@@ -59,7 +59,7 @@ Custom MVVM + Repository pattern. No DI framework, no AAC ViewModel — Fragment
 # Build
 ./gradlew assembleDebug          # Debug APK → app/build/outputs/apk/debug/app-debug.apk
 ./gradlew assembleRelease        # Release APK (signed only if signing env vars are set, see docs/SIGNING.md)
-./gradlew testDebugUnitTest      # Unit tests (no tests exist yet)
+./gradlew testDebugUnitTest      # Unit tests
 ./gradlew clean                  # Clean build outputs
 
 # Scripts
@@ -178,7 +178,7 @@ suspend fun getNewData(): Result<NewData> = try {
 |------|------|
 | `app/src/main/java/com/chronova/app/LoginActivity.kt` | Auth entry — email/password or API key login |
 | `app/src/main/java/com/chronova/app/MainActivity.kt` | Hosts BottomNavigationView, checks auth + PRO status |
-| `app/src/main/java/com/chronova/app/data/ApiClient.kt` | Retrofit singleton with OkHttp logging; `updateBaseUrl()` for custom servers |
+| `app/src/main/java/com/chronova/app/data/ApiClient.kt` | Retrofit singleton with OkHttp logging; `serviceFor(baseUrl)` returns the service for exactly that server. Only `ChronovaRepository` calls it, with the saved `server_url`, for every request — never keep the service in a field |
 | `app/src/main/java/com/chronova/app/data/ChronovaRepository.kt` | SSOT — SharedPreferences, API calls, data transformation, `Result<T>` |
 | `app/src/main/java/com/chronova/app/data/ChronovaApiService.kt` | Retrofit interface — `login`, `getStats`, `getHeartbeats`, `getProjects` |
 | `app/src/main/java/com/chronova/app/data/ApiModels.kt` | DTOs with Gson serialization annotations |
@@ -221,7 +221,7 @@ suspend fun getNewData(): Result<NewData> = try {
 
 ## Testing & QA
 
-**No tests exist.** Test dependencies are declared but `app/src/test/` and `app/src/androidTest/` are empty.
+Few tests exist, all JVM unit tests in `app/src/test/` (Android stubs return defaults, `unitTests.returnDefaultValues`); `app/src/androidTest/` is empty.
 
 | Framework | Scope | Dependency |
 |-----------|-------|------------|

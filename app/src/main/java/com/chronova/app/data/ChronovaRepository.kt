@@ -8,7 +8,10 @@ class ChronovaRepository(context: Context) {
 
     private val prefs: SharedPreferences = context.getSharedPreferences("chronova_prefs", Context.MODE_PRIVATE)
     private val securePrefs = SecurePreferences(context)
-    private val apiService = ApiClient.apiService
+
+    // Looked up for every request, so it always follows the saved server URL
+    private val apiService: ChronovaApiService
+        get() = ApiClient.serviceFor(getServerUrl())
 
     fun saveApiKey(apiKey: String) {
         securePrefs.putString("api_key", apiKey)
@@ -21,7 +24,6 @@ class ChronovaRepository(context: Context) {
 
     fun saveServerUrl(serverUrl: String) {
         prefs.edit().putString("server_url", serverUrl).apply()
-        ApiClient.updateBaseUrl(serverUrl)
     }
 
     fun getServerUrl(): String {

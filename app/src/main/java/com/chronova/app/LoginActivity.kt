@@ -8,7 +8,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.lifecycle.lifecycleScope
-import com.chronova.app.data.ApiClient
 import com.chronova.app.data.ChronovaRepository
 import com.chronova.app.databinding.ActivityLoginBinding
 import kotlinx.coroutines.launch
@@ -34,7 +33,6 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         repository = ChronovaRepository(this)
-        ApiClient.updateBaseUrl(repository.getServerUrl())
         binding.etServerUrl.setText(repository.getServerUrl())
 
         // Restore nonce after process death so the deep-link callback still works

@@ -72,6 +72,11 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+    testOptions {
+        // android.util.Log and the like do nothing in unit tests instead of throwing
+        unitTests.returnDefaultValues = true
+    }
 }
 
 dependencies {
