@@ -69,7 +69,7 @@ An Android application for developer productivity analytics. Connects to a Chron
 | **Navigation** | Navigation KTX 2.9.6 |
 | **Lifecycle** | ViewModel 2.10.0, LiveData 2.9.4 |
 | **Networking** | Retrofit 3.0.0, Gson Converter, OkHttp Logging 5.3.2 |
-| **Charts** | MPAndroidChart 3.1.0 |
+| **Charts** | MPAndroidChart 4.0.1 |
 | **UI** | RecyclerView 1.4.0, ViewPager2 1.1.0 |
 | **Storage** | Preference KTX 1.2.1 |
 
