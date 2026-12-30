@@ -8,9 +8,7 @@ import java.util.concurrent.TimeUnit
 
 object ApiClient {
 
-    private const val DEFAULT_BASE_URL = "https://chronova.dev/"
-    private var currentBaseUrl = DEFAULT_BASE_URL
-    private var currentRetrofit: Retrofit? = null
+    private var cached: Pair<String, ChronovaApiService>? = null
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
@@ -25,7 +23,7 @@ object ApiClient {
 
     private fun createRetrofit(baseUrl: String): Retrofit {
         return Retrofit.Builder()
-            .baseUrl(ensureTrailingSlash(baseUrl))
+            .baseUrl(baseUrl)
             .client(httpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
@@ -35,19 +33,15 @@ object ApiClient {
         return if (url.endsWith("/")) url else "$url/"
     }
 
-    fun updateBaseUrl(baseUrl: String) {
+    /**
+     * The service for exactly this server. There is no "current" server here on purpose: the
+     * caller names it with every request, so a key can never go to a server set earlier.
+     */
+    @Synchronized
+    fun serviceFor(baseUrl: String): ChronovaApiService {
         val normalizedUrl = ensureTrailingSlash(baseUrl)
-        if (normalizedUrl != currentBaseUrl) {
-            currentBaseUrl = normalizedUrl
-            currentRetrofit = null // Force recreation
-        }
+        cached?.let { (url, service) -> if (url == normalizedUrl) return service }
+        return createRetrofit(normalizedUrl).create(ChronovaApiService::class.java)
+            .also { cached = normalizedUrl to it }
     }
-
-    val apiService: ChronovaApiService
-        get() {
-            if (currentRetrofit == null) {
-                currentRetrofit = createRetrofit(currentBaseUrl)
-            }
-            return currentRetrofit!!.create(ChronovaApiService::class.java)
-        }
 }

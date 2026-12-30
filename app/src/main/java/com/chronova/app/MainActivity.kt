@@ -12,7 +12,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import com.chronova.app.data.ApiClient
 import com.chronova.app.data.ChronovaRepository
 import com.chronova.app.databinding.ActivityMainBinding
 import com.chronova.app.ui.ProjectsContainerFragment
@@ -37,9 +36,6 @@ class MainActivity : AppCompatActivity() {
         // Status bar configuration is handled in themes.xml
 
         repository = ChronovaRepository(this)
-
-        // Initialize API client with saved server URL
-        ApiClient.updateBaseUrl(repository.getServerUrl())
 
         // Check authentication
         if (!repository.isAuthenticated()) {
